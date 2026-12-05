@@ -20,10 +20,10 @@ export default function Contact() {
                 <span className="mt-3 block text-charcoal-800">{item.value}</span>
               </>
             );
-            const cls = 'block rounded-[2rem] bg-cream-50 border border-gold-200/50 px-8 py-10 hover:-translate-y-1 hover:shadow-[0_20px_40px_-25px_rgba(43,40,37,0.3)] transition-all duration-500';
+            const cls = 'flex h-full flex-col items-center justify-center rounded-[2rem] bg-cream-50 border border-gold-200/50 px-8 py-10 hover:-translate-y-1 hover:shadow-[0_20px_40px_-25px_rgba(43,40,37,0.3)] transition-all duration-500';
 
             return (
-              <Reveal key={item.id} delay={i * 100}>
+              <Reveal key={item.id} delay={i * 100} className="h-full">
                 {item.href ? (
                   <a href={item.href} className={cls}>{content}</a>
                 ) : (
