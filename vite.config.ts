@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // GitHub Pages-ზე საიტი /sister-site/ ქვესაქაღალდეშია (იხ. .github/workflows/deploy.yml)
+  // საიტი leville.ge-ის ძირშია; ქვესაქაღალდისთვის build-ს VITE_BASE=/folder/ მიეცით
   base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   resolve: {

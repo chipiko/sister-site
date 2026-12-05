@@ -1,5 +1,5 @@
 # main-ზე ყოველი push-ის შემდეგ საიტი ავტომატურად ახლდება:
-# https://chipiko.github.io/sister-site/
+# https://leville.ge/
 name: Deploy to GitHub Pages
 
 on:
@@ -27,8 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          VITE_BASE: /sister-site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
