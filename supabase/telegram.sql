@@ -73,6 +73,61 @@ as $$
   select public.telegram_send('✅ Leville: შეკვეთების შეტყობინებები ჩართულია.');
 $$;
 
+-- მიმღების ავტომატური პოვნა (ვინც ბოტს მისწერა):
+--   1) select public.telegram_fetch_updates();   2) რამდენიმე წამში: select public.telegram_save_chats();
+create or replace function public.telegram_fetch_updates()
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  token text;
+begin
+  select decrypted_secret into token from vault.decrypted_secrets where name = 'telegram_bot_token';
+  if token is null then
+    return 'ჯერ ტოკენი შეინახეთ: select public.telegram_set_token(...)';
+  end if;
+  perform net.http_get('https://api.telegram.org/bot' || token || '/getUpdates');
+  return 'მოთხოვნა გაიგზავნა — 5 წამში გაუშვით: select public.telegram_save_chats();';
+end;
+$$;
+
+create or replace function public.telegram_save_chats()
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  body  jsonb;
+  names text;
+begin
+  select r.content::jsonb into body
+    from net._http_response r
+   where r.content like '{"ok":true,"result":[%'
+   order by r.created desc
+   limit 1;
+  if body is null or not coalesce((body ->> 'ok')::boolean, false) then
+    return 'პასუხი ჯერ არ მოსულა ან ტოკენი არასწორია. სცადეთ თავიდან telegram_fetch_updates().';
+  end if;
+
+  insert into public.telegram_chats (chat_id, note)
+  select distinct on (u -> 'message' -> 'chat' ->> 'id')
+         u -> 'message' -> 'chat' ->> 'id',
+         coalesce(u -> 'message' -> 'chat' ->> 'first_name', '')
+    from jsonb_array_elements(body -> 'result') as t(u)
+   where u -> 'message' -> 'chat' ->> 'id' is not null
+  on conflict (chat_id) do nothing;
+
+  select string_agg(coalesce(nullif(note, ''), chat_id), ', ') into names from public.telegram_chats;
+  if names is null then
+    return 'ვერავინ ვიპოვე — ბოტს Telegram-ში მისწერეთ და თავიდან სცადეთ.';
+  end if;
+  return 'შეტყობინებებს მიიღებს: ' || names;
+end;
+$$;
+
 -- ახალი შეკვეთის ტექსტი.
 create or replace function public.notify_new_order()
 returns trigger
@@ -126,4 +181,6 @@ create trigger orders_notify_telegram
 revoke all on function public.telegram_set_token(text) from public, anon, authenticated;
 revoke all on function public.telegram_send(text)      from public, anon, authenticated;
 revoke all on function public.telegram_test()          from public, anon, authenticated;
+revoke all on function public.telegram_fetch_updates() from public, anon, authenticated;
+revoke all on function public.telegram_save_chats()    from public, anon, authenticated;
 revoke all on function public.notify_new_order()       from public, anon, authenticated;
