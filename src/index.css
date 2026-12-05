@@ -28,3 +28,12 @@ body {
     0 20px 40px rgba(59, 55, 51, 0.18),
     0 48px 96px rgba(59, 55, 51, 0.22);
 }
+/* მაუსით დაჭერისას ჩარჩო არ გამოჩნდეს; კლავიატურით სიარულისას — ლამაზი ოქროსფერი */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid #c9a96b;
+  outline-offset: 3px;
+  border-radius: 6px;
+}

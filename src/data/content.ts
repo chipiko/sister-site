@@ -63,6 +63,10 @@ export const categories: { id: string; name: Localized; image: Image }[] = [
 /** კატეგორიის გვერდის ბმული, მაგ. #/category/rings */
 export const categoryHref = (id: string) => `#/category/${id}`;
 
+/** ნივთის ბმული — მისი კატეგორიის გვერდი, სადაც ეს ნივთი მოინიშნება: #/category/rings/yellow-stone-ring */
+export const productHref = (p: { id: string; category: string | null }) =>
+  p.category ? `${categoryHref(p.category)}/${encodeURIComponent(p.id)}` : null;
+
 export type Product = {
   id: string;
   /** რომელი კატეგორიის გვერდზე გამოჩნდეს: 'womens-necklaces' | 'mens-bracelets' | 'rings' */

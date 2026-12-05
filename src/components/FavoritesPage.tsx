@@ -36,7 +36,7 @@ export default function FavoritesPage() {
     body = (
       <div className="mt-8 lg:mt-10 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {items.map((product, i) => (
-          <ProductCard key={product.id} product={product} index={i} />
+          <ProductCard key={product.id} product={product} index={i} linked />
         ))}
       </div>
     );

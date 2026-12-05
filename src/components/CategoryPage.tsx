@@ -1,14 +1,41 @@
+import { useEffect, useState } from 'react';
 import { categories, categoryHref } from '@/data/content';
 import { useProducts } from '@/lib/products';
 import { ui } from '@/data/ui';
 import { useLang } from '@/lib/lang';
 import { ProductCard } from './Collection';
 
-export default function CategoryPage({ categoryId }: { categoryId: string }) {
+export default function CategoryPage({ categoryId, itemId }: { categoryId: string; itemId: string | null }) {
   const { t } = useLang();
   const category = categories.find((c) => c.id === categoryId);
   const { products, loading } = useProducts();
   const items = products.filter((p) => p.category === categoryId);
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+
+  // მთავარი გვერდიდან კონკრეტულ ნივთზე დაჭერისას — მასთან ჩავიდეთ და რამდენიმე წამით მოვნიშნოთ.
+  const focusReady = Boolean(itemId) && items.some((p) => p.id === itemId);
+  useEffect(() => {
+    if (!itemId) return;
+    if (!focusReady) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    const el = document.getElementById(`product-${itemId}`);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (el) {
+      // მაშინვე გამოჩნდეს, ნელი გამოჩენის გარეშე
+      if (el.parentElement) {
+        el.parentElement.style.transition = 'none';
+        el.parentElement.classList.add('is-visible');
+      }
+      if (el.getBoundingClientRect().bottom > window.innerHeight) {
+        el.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+      }
+    }
+    setHighlightId(itemId);
+    const timer = window.setTimeout(() => setHighlightId(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [itemId, focusReady]);
 
   return (
     <main className="pt-16 lg:pt-20">
@@ -51,7 +78,7 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
               {items.length > 0 ? (
                 <div key={categoryId} className="mt-8 lg:mt-10 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                   {items.map((product, i) => (
-                    <ProductCard key={product.id} product={product} index={i} />
+                    <ProductCard key={product.id} product={product} index={i} highlighted={product.id === highlightId} />
                   ))}
                 </div>
               ) : loading ? null : (
