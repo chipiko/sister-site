@@ -97,8 +97,8 @@ export const contact = {
   items: [
     { id: 'instagram', label: 'Instagram', value: '@levillejewellery', href: 'https://www.instagram.com/levillejewellery/' }, // TODO: ბმული
     { id: 'facebook', label: 'Facebook', value: '@levillejewellery', href: 'https://www.facebook.com/levillejewellery/' }, // TODO: ბმული
-    { id: 'phone', label: 'ტელეფონი', value: '+995 514 87 23 23', href: 'tel:+995000000000' }, // TODO: ნომერი
-    { id: 'address', label: 'მისამართი', value: 'ბათუმი, [მისამართი]', href: '' }, // TODO: მისამართი
+    { id: 'phone', label: 'ტელეფონი', value: '+995 514 87 23 23', href: 'tel:+995514872323' },
+    { id: 'address', label: 'მისამართი', value: 'ბათუმი, ზუბალაშვილის ქუჩა', href: '' },
   ],
 };
 
