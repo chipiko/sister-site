@@ -1,6 +1,25 @@
-import { products, site, type Product } from '@/data/content';
+import { Heart } from 'lucide-react';
+import { products, type Product } from '@/data/content';
+import { useAuth } from '@/lib/auth';
 import ImagePlaceholder from './ImagePlaceholder';
 import Reveal from './Reveal';
+
+function FavoriteButton({ productId }: { productId: string }) {
+  const { favorites, toggleFavorite } = useAuth();
+  const active = favorites.has(productId);
+  return (
+    <button
+      type="button"
+      onClick={() => toggleFavorite(productId)}
+      aria-pressed={active}
+      aria-label={active ? 'რჩეულებიდან წაშლა' : 'რჩეულებში დამატება'}
+      title={active ? 'რჩეულებიდან წაშლა' : 'რჩეულებში დამატება'}
+      className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-cream-50/90 text-charcoal-800 shadow-sm hover:scale-110 hover:text-gold-500 transition-all duration-300"
+    >
+      <Heart size={18} className={active ? 'fill-gold-400 text-gold-400' : ''} />
+    </button>
+  );
+}
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
   const discounted = Boolean(product.oldPrice);
@@ -18,6 +37,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
               ფასდაკლება
             </span>
           )}
+          <FavoriteButton productId={product.id} />
         </div>
 
         <div className="p-6">

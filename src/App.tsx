@@ -7,6 +7,11 @@ import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import CategoryPage from '@/components/CategoryPage';
+import FavoritesPage from '@/components/FavoritesPage';
+import AuthModal from '@/components/AuthModal';
+import { AuthProvider } from '@/lib/auth';
+
+const FAVORITES_HASH = '#/favorites';
 
 const CATEGORY_PREFIX = '#/category/';
 
@@ -25,21 +30,25 @@ export default function App() {
   }, []);
 
   const categoryId = categoryFromHash(hash);
+  const isFavorites = hash === FAVORITES_HASH;
 
-  // გვერდის შეცვლისას: კატეგორიაზე — ზემოთ ავიდეს, მთავარზე — სასურველ სექციამდე ჩავიდეს.
+  // გვერდის შეცვლისას: ცალკე გვერდზე — ზემოთ ავიდეს, მთავარზე — სასურველ სექციამდე ჩავიდეს.
   useEffect(() => {
-    if (categoryId) {
+    if (categoryId || isFavorites) {
       window.scrollTo({ top: 0 });
       return;
     }
-    const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    const target = /^#[\w-]+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
     if (target) target.scrollIntoView();
-  }, [hash, categoryId]);
+  }, [hash, categoryId, isFavorites]);
 
   return (
+    <AuthProvider>
     <div className="min-h-screen">
       <Header />
-      {categoryId ? (
+      {isFavorites ? (
+        <FavoritesPage />
+      ) : categoryId ? (
         <CategoryPage categoryId={categoryId} />
       ) : (
         <main>
@@ -51,6 +60,8 @@ export default function App() {
         </main>
       )}
       <Footer />
+      <AuthModal />
     </div>
+    </AuthProvider>
   );
 }

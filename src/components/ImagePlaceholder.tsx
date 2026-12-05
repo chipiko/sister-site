@@ -1,5 +1,3 @@
-import type { Product } from '@/data/content';
-
 /** რბილი, ნეიტრალური placeholder ბლოკი სურათის ნაცვლად. */
 export default function ImagePlaceholder({
   image,
