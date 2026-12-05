@@ -3,14 +3,14 @@ import Reveal from './Reveal';
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-28 bg-cream-100/60">
-      <div className="mx-auto max-w-6xl px-8 text-center">
+    <section id="contact" className="py-16 lg:py-28 bg-cream-100/60">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 text-center">
         <Reveal>
-          <h2 className="font-serif text-4xl text-charcoal-900">კონტაქტი</h2>
+          <h2 className="font-serif text-3xl lg:text-4xl text-charcoal-900">კონტაქტი</h2>
           <div className="mx-auto mt-5 h-px w-16 bg-gold-300" />
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-4 gap-8">
+        <div className="mt-10 lg:mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {contact.items.map((item, i) => {
             const content = (
               <>
@@ -20,7 +20,7 @@ export default function Contact() {
                 <span className="mt-3 block text-charcoal-800">{item.value}</span>
               </>
             );
-            const cls = 'flex h-full flex-col items-center justify-center rounded-[2rem] bg-cream-50 border border-gold-200/50 px-8 py-10 hover:-translate-y-1 hover:shadow-[0_20px_40px_-25px_rgba(43,40,37,0.3)] transition-all duration-500';
+            const cls = 'flex h-full flex-col items-center justify-center rounded-[2rem] bg-cream-50 border border-gold-200/50 px-6 py-8 lg:px-8 lg:py-10 break-words hover:-translate-y-1 hover:shadow-[0_20px_40px_-25px_rgba(43,40,37,0.3)] transition-all duration-500';
 
             return (
               <Reveal key={item.id} delay={i * 100} className="h-full">

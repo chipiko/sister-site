@@ -30,7 +30,7 @@ export default function FavoritesPage() {
     );
   } else {
     body = (
-      <div className="mt-10 grid grid-cols-3 gap-8">
+      <div className="mt-8 lg:mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {items.map((product, i) => (
           <ProductCard key={product.id} product={product} index={i} />
         ))}
@@ -39,13 +39,13 @@ export default function FavoritesPage() {
   }
 
   return (
-    <main className="pt-20">
-      <section className="py-16">
-        <div className="mx-auto max-w-6xl px-8">
+    <main className="pt-16 lg:pt-20">
+      <section className="py-10 lg:py-16">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <a href="#hero" className="text-sm text-gold-500 hover:text-charcoal-900 transition-colors duration-300">
             ← მთავარი
           </a>
-          <h1 className="mt-8 font-serif text-4xl text-charcoal-900">ჩემი რჩეულები</h1>
+          <h1 className="mt-8 font-serif text-3xl lg:text-4xl text-charcoal-900">ჩემი რჩეულები</h1>
           <div className="mt-5 h-px w-16 bg-gold-300" />
           {body}
         </div>

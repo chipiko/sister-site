@@ -6,18 +6,18 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
   const items = products.filter((p) => p.category === categoryId);
 
   return (
-    <main className="pt-20">
-      <section className="py-16">
-        <div className="mx-auto max-w-6xl px-8">
+    <main className="pt-16 lg:pt-20">
+      <section className="py-10 lg:py-16">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <a href="#hero" className="text-sm text-gold-500 hover:text-charcoal-900 transition-colors duration-300">
             ← მთავარი
           </a>
 
-          <div className="mt-8 flex gap-12">
-            {/* გვერდითა მენიუ */}
-            <aside className="w-56 shrink-0">
-              <h2 className="text-xs tracking-[0.3em] uppercase text-gold-500">კატეგორიები</h2>
-              <nav className="mt-5 flex flex-col gap-1 border-l border-gold-200">
+          <div className="mt-6 flex flex-col gap-8 lg:mt-8 lg:flex-row lg:gap-12">
+            {/* გვერდითა მენიუ (ტელეფონზე — ჰორიზონტალური ღილაკები) */}
+            <aside className="lg:w-56 lg:shrink-0">
+              <h2 className="hidden text-xs tracking-[0.3em] uppercase text-gold-500 lg:block">კატეგორიები</h2>
+              <nav className="flex flex-wrap gap-2 lg:mt-5 lg:flex-col lg:flex-nowrap lg:gap-1 lg:border-l lg:border-gold-200">
                 {categories.map((cat) => {
                   const active = cat.id === categoryId;
                   return (
@@ -25,10 +25,10 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
                       key={cat.id}
                       href={categoryHref(cat.id)}
                       aria-current={active ? 'page' : undefined}
-                      className={`-ml-px border-l-2 py-2.5 pl-5 text-[15px] transition-colors duration-300 ${
+                      className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition-colors duration-300 lg:-ml-px lg:rounded-none lg:border-0 lg:border-l-2 lg:px-0 lg:py-2.5 lg:pl-5 lg:text-[15px] ${
                         active
-                          ? 'border-gold-400 text-charcoal-900'
-                          : 'border-transparent text-charcoal-800/70 hover:text-gold-500'
+                          ? 'border-gold-400 bg-gold-400 text-cream-50 lg:bg-transparent lg:text-charcoal-900'
+                          : 'border-gold-200 text-charcoal-800/70 hover:text-gold-500 lg:border-transparent'
                       }`}
                     >
                       {cat.name}
@@ -40,11 +40,11 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
 
             {/* პროდუქცია */}
             <div className="min-w-0 flex-1">
-              <h1 className="font-serif text-4xl text-charcoal-900">{category?.name ?? 'კატეგორია ვერ მოიძებნა'}</h1>
+              <h1 className="font-serif text-3xl lg:text-4xl text-charcoal-900">{category?.name ?? 'კატეგორია ვერ მოიძებნა'}</h1>
               <div className="mt-5 h-px w-16 bg-gold-300" />
 
               {items.length > 0 ? (
-                <div key={categoryId} className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-3">
+                <div key={categoryId} className="mt-8 lg:mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                   {items.map((product, i) => (
                     <ProductCard key={product.id} product={product} index={i} />
                   ))}

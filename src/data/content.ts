@@ -9,7 +9,7 @@
 export const site = {
   name: 'Leville',
   tagline: 'Jewellery',
-  woltUrl: 'https://wolt.com/en/geo/batumi/venue/leville-batumi', // TODO: ჩასვით Wolt-ის ბმული
+  woltUrl: 'https://wolt.com/en/geo/batumi/venue/leville-batumi',
   woltLabel: 'შეუკვეთე Wolt-ზე',
 };
 
@@ -25,7 +25,6 @@ export const hero = {
   subtitle: 'Leville — ბათუმი, 2020 წლიდან',
   primaryCta: 'კოლექციის ნახვა',
   primaryHref: '#collection',
-  // TODO: ჩაანაცვლეთ placeholder სურათით
   image: { src: '/images/hero.png', alt: 'Leville-ის სამკაულები', placeholder: false },
 };
 
@@ -33,19 +32,16 @@ export const categories = [
   {
     id: 'womens-necklaces',
     name: 'ქალის ყელსაბამები',
-    // TODO: ჩაანაცვლეთ placeholder სურათით
     image: { src: '/images/womens-necklaces.png', alt: 'ქალის ყელსაბამები', placeholder: false },
   },
   {
     id: 'mens-bracelets',
     name: 'მამაკაცის სამაჯურები',
-    // TODO: ჩაანაცვლეთ placeholder სურათით
     image: { src: '/images/mens-bracelets.png', alt: 'მამაკაცის სამაჯურები', placeholder: false },
   },
   {
     id: 'rings',
     name: 'ბეჭდები',
-    // TODO: ჩაანაცვლეთ placeholder სურათით
     image: { src: '/images/ring.png', alt: 'ბეჭდები', placeholder: false },
   },
 ];
@@ -62,7 +58,6 @@ export type Product = {
   price: string;
   oldPrice?: string;
   note?: string; // მაგ. "საჩუქრად/უფასო"
-  // TODO: ჩაანაცვლეთ placeholder სურათით
   image: { src: string; alt: string; placeholder: boolean };
 };
 
@@ -116,8 +111,8 @@ export const about = {
 export const contact = {
   woltNote: 'ხელმისაწვდომია Wolt-ზე',
   items: [
-    { id: 'instagram', label: 'Instagram', value: '@levillejewellery', href: 'https://www.instagram.com/levillejewellery/' }, // TODO: ბმული
-    { id: 'facebook', label: 'Facebook', value: '@levillejewellery', href: 'https://www.facebook.com/levillejewellery/' }, // TODO: ბმული
+    { id: 'instagram', label: 'Instagram', value: '@levillejewellery', href: 'https://www.instagram.com/levillejewellery/' },
+    { id: 'facebook', label: 'Facebook', value: '@levillejewellery', href: 'https://www.facebook.com/levillejewellery/' },
     { id: 'phone', label: 'ტელეფონი', value: '+995 514 87 23 23', href: 'tel:+995514872323' },
     { id: 'address', label: 'მისამართი', value: 'ბათუმი, ზუბალაშვილის ქუჩა', href: '' },
   ],

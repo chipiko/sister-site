@@ -30,7 +30,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         <div className="relative">
           <ImagePlaceholder
             image={product.image}
-            className="h-64 w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="h-64 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
           {discounted && (
             <span className="absolute top-4 left-4 rounded-full bg-gold-400/90 px-3.5 py-1.5 text-[11px] tracking-[0.15em] text-cream-50">
@@ -65,14 +65,14 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 
 export default function Collection() {
   return (
-    <section id="collection" className="py-28 bg-cream-100/60">
-      <div className="mx-auto max-w-6xl px-8">
+    <section id="collection" className="py-16 lg:py-28 bg-cream-100/60">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <h2 className="text-center font-serif text-4xl text-charcoal-900">რჩეული კოლექცია</h2>
+          <h2 className="text-center font-serif text-3xl lg:text-4xl text-charcoal-900">რჩეული კოლექცია</h2>
           <div className="mx-auto mt-5 h-px w-16 bg-gold-300" />
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-3 gap-8">
+        <div className="mt-10 lg:mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {products.map((product, i) => (
             <ProductCard key={product.id} product={product} index={i} />
           ))}
