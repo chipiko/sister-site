@@ -2,7 +2,7 @@ import { products, site, type Product } from '@/data/content';
 import ImagePlaceholder from './ImagePlaceholder';
 import Reveal from './Reveal';
 
-function ProductCard({ product, index }: { product: Product; index: number }) {
+export function ProductCard({ product, index }: { product: Product; index: number }) {
   const discounted = Boolean(product.oldPrice);
 
   return (

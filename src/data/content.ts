@@ -43,15 +43,20 @@ export const categories = [
     image: { src: '/images/mens-bracelets.png', alt: 'მამაკაცის სამაჯურები', placeholder: false },
   },
   {
-    id: 'bracelets',
+    id: 'rings',
     name: 'ბეჭდები',
     // TODO: ჩაანაცვლეთ placeholder სურათით
     image: { src: '/images/ring.png', alt: 'ბეჭდები', placeholder: false },
   },
 ];
 
+/** კატეგორიის გვერდის ბმული, მაგ. #/category/rings */
+export const categoryHref = (id: string) => `#/category/${id}`;
+
 export type Product = {
   id: string;
+  /** რომელი კატეგორიის გვერდზე გამოჩნდეს: 'womens-necklaces' | 'mens-bracelets' | 'rings' */
+  category?: string;
   name: string;
   purity?: string;
   price: string;
@@ -64,6 +69,7 @@ export type Product = {
 export const products: Product[] = [
   {
     id: 'heart-necklace',
+    category: 'womens-necklaces',
     name: 'ყელსაბამი გულით',
     purity: '925 სინჯი ვერცხლი',
     price: '54 ₾',
@@ -72,6 +78,7 @@ export const products: Product[] = [
   },
   {
     id: 'tamar-cross',
+    category: 'womens-necklaces',
     name: 'თამარ მეფის ჯვარი მარგალიტის ყელსაბამთან',
     purity: '925 სინჯი, 750 სინჯის ოქროში ამოვლებული',
     price: '259 ₾',

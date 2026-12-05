@@ -1,4 +1,4 @@
-import { categories } from '@/data/content';
+import { categories, categoryHref } from '@/data/content';
 import ImagePlaceholder from './ImagePlaceholder';
 import Reveal from './Reveal';
 
@@ -9,7 +9,7 @@ export default function Categories() {
         <div className="grid grid-cols-3 gap-8">
           {categories.map((cat, i) => (
             <Reveal key={cat.id} delay={i * 120}>
-              <a href="#collection" className="group block">
+              <a href={categoryHref(cat.id)} className="group block">
                 <div className="overflow-hidden rounded-[2.5rem]">
                   <ImagePlaceholder
                     image={cat.image}
