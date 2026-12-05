@@ -9,7 +9,9 @@ export default function ImagePlaceholder({
   label?: string;
 }) {
   if (!image.placeholder && image.src) {
-    return <img src={image.src} alt={image.alt} className={className} />;
+    // '/images/x.png' → საიტის საბაზისო მისამართის მიხედვით (მაგ. /sister-site/images/x.png)
+    const src = image.src.startsWith('/') ? import.meta.env.BASE_URL + image.src.slice(1) : image.src;
+    return <img src={src} alt={image.alt} className={className} />;
   }
   return (
     <div
