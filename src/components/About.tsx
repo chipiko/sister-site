@@ -1,0 +1,34 @@
+import { about } from '@/data/content';
+import Reveal from './Reveal';
+
+export default function About() {
+  return (
+    <section id="about" className="py-28">
+      <div className="mx-auto max-w-6xl px-8 grid grid-cols-[1fr_1.2fr] gap-20 items-center">
+        <Reveal>
+          <div className="relative">
+            <div className="rounded-[3rem] bg-sage-100 h-[380px]" />
+            <div className="absolute -bottom-6 -right-6 rounded-[2rem] bg-cream-100 border border-gold-200 px-8 py-6 text-center shadow-sm">
+              <span className="font-serif text-3xl text-gold-500">{about.since}</span>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={150}>
+          <h2 className="font-serif text-4xl text-charcoal-900">ჩვენს შესახებ</h2>
+          <div className="mt-5 h-px w-16 bg-gold-300" />
+          <p className="mt-8 text-lg leading-[1.8] text-charcoal-800/80">{about.paragraph}</p>
+
+          <ul className="mt-10 space-y-4">
+            {about.values.map((value) => (
+              <li key={value} className="flex items-center gap-4">
+                <span className="h-2 w-2 rounded-full bg-gold-400" />
+                <span className="text-charcoal-800">{value}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

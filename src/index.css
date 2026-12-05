@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream-50 text-charcoal-800 font-sans antialiased;
+}
+
+/* Fade-in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-shadow {
+  box-shadow:
+    0 4px 8px rgba(59, 55, 51, 0.10),
+    0 20px 40px rgba(59, 55, 51, 0.18),
+    0 48px 96px rgba(59, 55, 51, 0.22);
+}

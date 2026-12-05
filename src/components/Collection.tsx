@@ -1,0 +1,63 @@
+import { products, site, type Product } from '@/data/content';
+import ImagePlaceholder from './ImagePlaceholder';
+import Reveal from './Reveal';
+
+function ProductCard({ product, index }: { product: Product; index: number }) {
+  const discounted = Boolean(product.oldPrice);
+
+  return (
+    <Reveal delay={(index % 3) * 120}>
+      <div className="group rounded-[2rem] bg-cream-100 border border-gold-200/50 overflow-hidden hover:shadow-[0_20px_50px_-25px_rgba(43,40,37,0.3)] hover:-translate-y-1 transition-all duration-500">
+        <div className="relative">
+          <ImagePlaceholder
+            image={product.image}
+            className="h-64 w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          {discounted && (
+            <span className="absolute top-4 left-4 rounded-full bg-gold-400/90 px-3.5 py-1.5 text-[11px] tracking-[0.15em] text-cream-50">
+              ფასდაკლება
+            </span>
+          )}
+        </div>
+
+        <div className="p-6">
+          <h3 className="font-serif text-lg leading-snug text-charcoal-900 min-h-[3.5rem]">
+            {product.name}
+          </h3>
+          <p className="mt-1 min-h-[1.25rem] text-xs tracking-wide text-gold-500">
+            {product.purity}
+          </p>
+
+          <div className="mt-3 flex items-baseline gap-3">
+            <span className="text-xl text-charcoal-900">{product.price}</span>
+            {product.oldPrice && (
+              <span className="text-sm text-grey-400 line-through">{product.oldPrice}</span>
+            )}
+            {product.note && (
+              <span className="text-sm text-sage-500">{product.note}</span>
+            )}
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+export default function Collection() {
+  return (
+    <section id="collection" className="py-28 bg-cream-100/60">
+      <div className="mx-auto max-w-6xl px-8">
+        <Reveal>
+          <h2 className="text-center font-serif text-4xl text-charcoal-900">რჩეული კოლექცია</h2>
+          <div className="mx-auto mt-5 h-px w-16 bg-gold-300" />
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-3 gap-8">
+          {products.map((product, i) => (
+            <ProductCard key={product.id} product={product} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
