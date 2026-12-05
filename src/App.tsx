@@ -8,11 +8,14 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import CategoryPage from '@/components/CategoryPage';
 import FavoritesPage from '@/components/FavoritesPage';
+import AdminPage from '@/components/AdminPage';
 import AuthModal from '@/components/AuthModal';
 import { AuthProvider } from '@/lib/auth';
 import { LangProvider } from '@/lib/lang';
+import { ProductsProvider } from '@/lib/products';
 
 const FAVORITES_HASH = '#/favorites';
+const ADMIN_HASH = '#/admin';
 
 const CATEGORY_PREFIX = '#/category/';
 
@@ -32,23 +35,27 @@ export default function App() {
 
   const categoryId = categoryFromHash(hash);
   const isFavorites = hash === FAVORITES_HASH;
+  const isAdmin = hash === ADMIN_HASH;
 
   // გვერდის შეცვლისას: ცალკე გვერდზე — ზემოთ ავიდეს, მთავარზე — სასურველ სექციამდე ჩავიდეს.
   useEffect(() => {
-    if (categoryId || isFavorites) {
+    if (categoryId || isFavorites || isAdmin) {
       window.scrollTo({ top: 0 });
       return;
     }
     const target = /^#[\w-]+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
     if (target) target.scrollIntoView();
-  }, [hash, categoryId, isFavorites]);
+  }, [hash, categoryId, isFavorites, isAdmin]);
 
   return (
     <LangProvider>
     <AuthProvider>
+    <ProductsProvider>
     <div className="min-h-screen">
       <Header />
-      {isFavorites ? (
+      {isAdmin ? (
+        <AdminPage />
+      ) : isFavorites ? (
         <FavoritesPage />
       ) : categoryId ? (
         <CategoryPage categoryId={categoryId} />
@@ -64,6 +71,7 @@ export default function App() {
       <Footer />
       <AuthModal />
     </div>
+    </ProductsProvider>
     </AuthProvider>
     </LangProvider>
   );

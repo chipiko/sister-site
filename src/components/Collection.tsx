@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react';
-import { products, type Product } from '@/data/content';
+import { formatPrice, type Product } from '@/data/content';
+import { useProducts } from '@/lib/products';
 import { useAuth } from '@/lib/auth';
 import { useLang } from '@/lib/lang';
 import { ui } from '@/data/ui';
@@ -26,7 +27,7 @@ function FavoriteButton({ productId }: { productId: string }) {
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
   const { t } = useLang();
-  const discounted = Boolean(product.oldPrice);
+  const discounted = product.price !== null && product.oldPrice !== null && product.oldPrice > product.price;
 
   return (
     <Reveal delay={(index % 3) * 120} className="h-full">
@@ -36,10 +37,16 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
             image={product.image}
             className="h-64 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
-          {discounted && (
-            <span className="absolute top-4 left-4 rounded-full bg-gold-400/90 px-3.5 py-1.5 text-[11px] tracking-[0.15em] text-cream-50">
-              {t(ui.sale)}
+          {product.soldOut ? (
+            <span className="absolute top-4 left-4 rounded-full bg-charcoal-900/85 px-3.5 py-1.5 text-[11px] tracking-[0.15em] text-cream-50">
+              {t(ui.soldOut)}
             </span>
+          ) : (
+            discounted && (
+              <span className="absolute top-4 left-4 rounded-full bg-gold-400/90 px-3.5 py-1.5 text-[11px] tracking-[0.15em] text-cream-50">
+                {t(ui.sale)}
+              </span>
+            )
           )}
           <FavoriteButton productId={product.id} />
         </div>
@@ -54,12 +61,11 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 
           {/* ფასი ყოველთვის ბარათის ბოლოშია, ამიტომ ბარათები ერთ ხაზზე სწორდება */}
           <div className="mt-auto flex items-baseline gap-3 pt-4">
-            <span className="text-xl text-charcoal-900">{product.price}</span>
-            {product.oldPrice && (
-              <span className="text-sm text-grey-400 line-through">{product.oldPrice}</span>
+            {product.price !== null && (
+              <span className={`text-xl ${product.soldOut ? "text-grey-400" : "text-charcoal-900"}`}>{formatPrice(product.price)}</span>
             )}
-            {product.note && (
-              <span className="text-sm text-sage-500">{t(product.note)}</span>
+            {discounted && (
+              <span className="text-sm text-grey-400 line-through">{formatPrice(product.oldPrice!)}</span>
             )}
           </div>
         </div>
@@ -70,6 +76,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 
 export default function Collection() {
   const { t } = useLang();
+  const { products } = useProducts();
   return (
     <section id="collection" className="py-16 lg:py-28 bg-cream-100/60">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">

@@ -1,4 +1,5 @@
-import { categories, categoryHref, products } from '@/data/content';
+import { categories, categoryHref } from '@/data/content';
+import { useProducts } from '@/lib/products';
 import { ui } from '@/data/ui';
 import { useLang } from '@/lib/lang';
 import { ProductCard } from './Collection';
@@ -6,6 +7,7 @@ import { ProductCard } from './Collection';
 export default function CategoryPage({ categoryId }: { categoryId: string }) {
   const { t } = useLang();
   const category = categories.find((c) => c.id === categoryId);
+  const { products, loading } = useProducts();
   const items = products.filter((p) => p.category === categoryId);
 
   return (
@@ -52,7 +54,7 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
                     <ProductCard key={product.id} product={product} index={i} />
                   ))}
                 </div>
-              ) : (
+              ) : loading ? null : (
                 <p className="mt-10 rounded-[2rem] border border-gold-200/50 bg-cream-100 px-8 py-14 text-center text-charcoal-800/70">
                   {t(ui.categoryEmpty)}
                 </p>

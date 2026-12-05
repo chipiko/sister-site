@@ -66,57 +66,78 @@ export const categoryHref = (id: string) => `#/category/${id}`;
 export type Product = {
   id: string;
   /** რომელი კატეგორიის გვერდზე გამოჩნდეს: 'womens-necklaces' | 'mens-bracelets' | 'rings' */
-  category?: string;
+  category: string | null;
   name: Localized;
-  purity?: Localized;
-  price: string;
-  oldPrice?: string;
-  note?: Localized; // მაგ. "საჩუქრად/უფასო"
+  purity: Localized | null;
+  /** ფასი ლარებში; null — ფასი არ ჩანს */
+  price: number | null;
+  /** ფასი ფასდაკლებამდე */
+  oldPrice: number | null;
   image: Image;
+  soldOut: boolean;
+  published: boolean;
 };
 
-export const products: Product[] = [
-  {
+/** ფასის ჩვენება: 54 → "54 ₾" */
+export const formatPrice = (price: number) => `${Number(price.toFixed(2))} ₾`;
+
+/**
+ * ნივთები ახლა Supabase-ში ინახება და ადმინის გვერდიდან (#/admin) იმართება.
+ * ეს სია მხოლოდ სათადარიგოა — თუ ბაზასთან კავშირი ვერ მოხერხდა.
+ */
+const item = (p: Omit<Product, 'image' | 'soldOut' | 'published'> & { src: string }): Product => ({
+  ...p,
+  image: { src: p.src, alt: p.name, placeholder: !p.src },
+  soldOut: false,
+  published: true,
+});
+
+export const fallbackProducts: Product[] = [
+  item({
     id: 'heart-necklace',
     category: 'womens-necklaces',
     name: { ka: 'ყელსაბამი გულით', en: 'Heart necklace' },
     purity: { ka: '925 სინჯი ვერცხლი', en: '925 sterling silver' },
-    price: '54 ₾',
-    oldPrice: '64 ₾',
-    image: { src: '/images/heart-necklace.png', alt: { ka: 'ყელსაბამი გულით', en: 'Heart necklace' }, placeholder: false },
-  },
-  {
+    price: 54,
+    oldPrice: 64,
+    src: '/images/heart-necklace.png',
+  }),
+  item({
     id: 'tamar-cross',
     category: 'womens-necklaces',
     name: { ka: 'თამარ მეფის ჯვარი მარგალიტის ყელსაბამთან', en: 'Queen Tamar cross on a pearl necklace' },
     purity: { ka: '925 სინჯი, 750 სინჯის ოქროში ამოვლებული', en: '925 silver, plated with 750 gold' },
-    price: '259 ₾',
-    image: {
-      src: '/images/king-tamar.png',
-      alt: { ka: 'თამარ მეფის ჯვარი მარგალიტის ყელსაბამთან', en: 'Queen Tamar cross on a pearl necklace' },
-      placeholder: false,
-    },
-  },
-  {
+    price: 259,
+    oldPrice: null,
+    src: '/images/king-tamar.png',
+  }),
+  item({
     id: 'mens-silver-bracelet',
     category: 'mens-bracelets',
     name: { ka: 'მამაკაცის ვერცხლის სამაჯური', en: "Men's silver bracelet" },
-    price: '', // TODO: ფასი და სინჯი
-    image: { src: '/images/mens-bracelets.png', alt: { ka: 'მამაკაცის ვერცხლის სამაჯური', en: "Men's silver bracelet" }, placeholder: false },
-  },
-  {
+    purity: null,
+    price: null,
+    oldPrice: null,
+    src: '/images/mens-bracelets.png',
+  }),
+  item({
     id: 'yellow-stone-ring',
     category: 'rings',
     name: { ka: 'ბეჭედი ყვითელი ქვით', en: 'Ring with a yellow stone' },
-    price: '', // TODO: ფასი და სინჯი
-    image: { src: '/images/ring.png', alt: { ka: 'ბეჭედი ყვითელი ქვით', en: 'Ring with a yellow stone' }, placeholder: false },
-  },
-  {
+    purity: null,
+    price: null,
+    oldPrice: null,
+    src: '/images/ring.png',
+  }),
+  item({
     id: 'tennis-bracelet',
+    category: null,
     name: { ka: 'ტენისის სამაჯური', en: 'Tennis bracelet' },
-    price: '234 ₾',
-    image: { src: '', alt: { ka: 'ტენისის სამაჯური', en: 'Tennis bracelet' }, placeholder: true },
-  },
+    purity: null,
+    price: 234,
+    oldPrice: null,
+    src: '',
+  }),
 ];
 
 export const about = {

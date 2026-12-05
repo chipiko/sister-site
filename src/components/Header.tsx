@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Heart, LogOut, Menu, User, X } from 'lucide-react';
+import { Heart, LogOut, Menu, Settings, User, X } from 'lucide-react';
 import { navLinks, site } from '@/data/content';
 import { ui } from '@/data/ui';
 import { useAuth } from '@/lib/auth';
 import { LangSwitch, useLang } from '@/lib/lang';
 
 function AccountControls() {
-  const { user, ready, openAuth, signOut, favorites } = useAuth();
+  const { user, ready, isAdmin, openAuth, signOut, favorites } = useAuth();
   const { t } = useLang();
   if (!ready) return <div className="w-6 lg:w-24" />;
 
@@ -26,6 +26,17 @@ function AccountControls() {
 
   return (
     <div className="flex items-center gap-4 lg:gap-5">
+      {isAdmin && (
+        <a
+          href="#/admin"
+          title={t(ui.admin)}
+          aria-label={t(ui.admin)}
+          className="flex items-center gap-2 p-1 text-sm text-charcoal-800/80 hover:text-gold-500 transition-colors duration-300"
+        >
+          <Settings size={20} />
+          <span className="hidden xl:inline">{t(ui.admin)}</span>
+        </a>
+      )}
       <a
         href="#/favorites"
         title={t(ui.myFavorites)}

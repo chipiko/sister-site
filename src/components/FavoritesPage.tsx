@@ -1,4 +1,4 @@
-import { products } from '@/data/content';
+import { useProducts } from '@/lib/products';
 import { useAuth } from '@/lib/auth';
 import { ui } from '@/data/ui';
 import { useLang } from '@/lib/lang';
@@ -7,10 +7,11 @@ import { ProductCard } from './Collection';
 export default function FavoritesPage() {
   const { user, ready, favorites, openAuth } = useAuth();
   const { t } = useLang();
+  const { products, loading } = useProducts();
   const items = products.filter((p) => favorites.has(p.id));
 
   let body;
-  if (!ready) {
+  if (!ready || loading) {
     body = null;
   } else if (!user) {
     body = (

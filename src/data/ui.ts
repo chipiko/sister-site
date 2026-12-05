@@ -14,6 +14,8 @@ export const ui = {
   contactTitle: { ka: 'კონტაქტი', en: 'Contact' },
   heroImage: { ka: 'მთავარი სურათი', en: 'Main image' },
   sale: { ka: 'ფასდაკლება', en: 'Sale' },
+  soldOut: { ka: 'გაყიდულია', en: 'Sold out' },
+  admin: { ka: 'მართვა', en: 'Manage' },
   addFavorite: { ka: 'რჩეულებში დამატება', en: 'Add to favorites' },
   removeFavorite: { ka: 'რჩეულებიდან წაშლა', en: 'Remove from favorites' },
 

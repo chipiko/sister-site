@@ -7,6 +7,8 @@ import { supabase } from './supabase';
 type AuthContextValue = {
   user: User | null;
   ready: boolean;
+  /** შეუძლია თუ არა ნივთების მართვა (#/admin) */
+  isAdmin: boolean;
   signIn: (email: string, password: string) => Promise<Localized | null>;
   signUp: (email: string, password: string) => Promise<{ error: Localized | null; needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
@@ -36,6 +38,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [authOpen, setAuthOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // ადმინია თუ არა — ამოწმებს ბაზა (public.is_admin).
+  useEffect(() => {
+    if (!user) {
+      setIsAdmin(false);
+      return;
+    }
+    let cancelled = false;
+    supabase.rpc('is_admin').then(({ data, error }) => {
+      if (!cancelled) setIsAdmin(!error && data === true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -118,6 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       user,
       ready,
+      isAdmin,
       signIn,
       signUp,
       signOut,
@@ -127,7 +146,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       openAuth: () => setAuthOpen(true),
       closeAuth: () => setAuthOpen(false),
     }),
-    [user, ready, signIn, signUp, signOut, favorites, toggleFavorite, authOpen],
+    [user, ready, isAdmin, signIn, signUp, signOut, favorites, toggleFavorite, authOpen],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
