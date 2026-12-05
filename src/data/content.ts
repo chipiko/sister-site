@@ -92,6 +92,13 @@ export const products: Product[] = [
     image: { src: '/images/mens-bracelets.png', alt: 'მამაკაცის ვერცხლის სამაჯური', placeholder: false },
   },
   {
+    id: 'yellow-stone-ring',
+    category: 'rings',
+    name: 'ბეჭედი ყვითელი ქვით',
+    price: '', // TODO: ფასი და სინჯი
+    image: { src: '/images/ring.png', alt: 'ბეჭედი ყვითელი ქვით', placeholder: false },
+  },
+  {
     id: 'tennis-bracelet',
     name: 'ტენისის სამაჯური',
     price: '234 ₾',
