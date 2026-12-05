@@ -1,7 +1,8 @@
-import { Heart } from 'lucide-react';
+import { Check, Heart, ShoppingBag } from 'lucide-react';
 import { formatPrice, productHref, type Product } from '@/data/content';
 import { useProducts } from '@/lib/products';
 import { useAuth } from '@/lib/auth';
+import { useCart } from '@/lib/cart';
 import { useLang } from '@/lib/lang';
 import { ui } from '@/data/ui';
 import ImagePlaceholder from './ImagePlaceholder';
@@ -21,6 +22,26 @@ function FavoriteButton({ productId }: { productId: string }) {
       className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-cream-50/90 text-charcoal-800 shadow-sm hover:scale-110 hover:text-gold-500 transition-all duration-300"
     >
       <Heart size={18} className={active ? 'fill-gold-400 text-gold-400' : ''} />
+    </button>
+  );
+}
+
+function AddToCartButton({ productId }: { productId: string }) {
+  const { has, add } = useCart();
+  const { t } = useLang();
+  const inCart = has(productId);
+  return (
+    <button
+      type="button"
+      onClick={() => (inCart ? (window.location.hash = '#/cart') : add(productId))}
+      className={`relative z-10 ml-auto inline-flex shrink-0 items-center gap-1.5 self-center rounded-full border px-4 py-2 text-sm transition-colors duration-300 ${
+        inCart
+          ? 'border-sage-500 bg-sage-100 text-charcoal-800 hover:bg-sage-300/50'
+          : 'border-charcoal-900 bg-charcoal-900 text-cream-50 hover:border-gold-500 hover:bg-gold-500'
+      }`}
+    >
+      {inCart ? <Check size={16} /> : <ShoppingBag size={16} />}
+      {t(inCart ? ui.inCart : ui.addToCart)}
     </button>
   );
 }
@@ -91,13 +112,14 @@ export function ProductCard({
           </p>
 
           {/* ფასი ყოველთვის ბარათის ბოლოშია, ამიტომ ბარათები ერთ ხაზზე სწორდება */}
-          <div className="mt-auto flex items-baseline gap-3 pt-4">
+          <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-2 pt-4">
             {product.price !== null && (
               <span className={`text-xl ${product.soldOut ? 'text-grey-400' : 'text-charcoal-900'}`}>{formatPrice(product.price)}</span>
             )}
             {discounted && (
               <span className="text-sm text-grey-400 line-through">{formatPrice(product.oldPrice!)}</span>
             )}
+            {product.price !== null && !product.soldOut && <AddToCartButton productId={product.id} />}
           </div>
         </div>
       </div>

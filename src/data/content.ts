@@ -170,3 +170,16 @@ export const contact = {
 export const footer = {
   text: { ka: '© 2020–2026 Leville Jewellery · ბათუმი', en: '© 2020–2026 Leville Jewellery · Batumi' },
 };
+
+/** შეკვეთის გვერდის ტექსტები — მიწოდებისა და გადარიცხვის პირობები. */
+export const checkout = {
+  pickupNote: { ka: 'ბათუმი, ზუბალაშვილის ქუჩა', en: 'Zubalashvili St, Batumi' },
+  courierNote: {
+    ka: 'ბათუმში. მიწოდების ფასს ზარისას დაგიზუსტებთ.',
+    en: 'Within Batumi. We will confirm the delivery fee by phone.',
+  },
+  transferNote: {
+    ka: 'დადასტურებისას გამოგიგზავნით ანგარიშის ნომერს.',
+    en: 'We will send you the account details when confirming.',
+  },
+};

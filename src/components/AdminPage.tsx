@@ -12,6 +12,7 @@ import {
   type ProductRow,
 } from '@/lib/products';
 import ImagePlaceholder from './ImagePlaceholder';
+import AdminOrders from './AdminOrders';
 
 /* ადმინის გვერდი (#/admin) — მხოლოდ ქართულად, მაღაზიის მფლობელისთვის. */
 
@@ -377,6 +378,25 @@ function ProductList() {
   );
 }
 
+function AdminTabs() {
+  const [tab, setTab] = useState<'orders' | 'products'>('orders');
+  const tabCls = (active: boolean) =>
+    `rounded-full px-5 py-2.5 text-sm transition-colors ${active ? 'bg-gold-400 text-cream-50' : 'text-charcoal-800 hover:text-gold-500'}`;
+  return (
+    <>
+      <div className="mt-8 inline-flex rounded-full border border-gold-200 p-1">
+        <button type="button" onClick={() => setTab('orders')} className={tabCls(tab === 'orders')}>
+          შეკვეთები
+        </button>
+        <button type="button" onClick={() => setTab('products')} className={tabCls(tab === 'products')}>
+          ნივთები
+        </button>
+      </div>
+      {tab === 'orders' ? <AdminOrders /> : <ProductList />}
+    </>
+  );
+}
+
 export default function AdminPage() {
   const { user, ready, isAdmin, openAuth } = useAuth();
 
@@ -399,7 +419,7 @@ export default function AdminPage() {
       </p>
     );
   } else {
-    body = <ProductList />;
+    body = <AdminTabs />;
   }
 
   return (
@@ -409,7 +429,7 @@ export default function AdminPage() {
           <a href="#hero" className="text-sm text-gold-500 hover:text-charcoal-900 transition-colors duration-300">
             ← მთავარი გვერდი
           </a>
-          <h1 className="mt-8 font-serif text-3xl lg:text-4xl text-charcoal-900">ნივთების მართვა</h1>
+          <h1 className="mt-8 font-serif text-3xl lg:text-4xl text-charcoal-900">მართვა</h1>
           <div className="mt-5 h-px w-16 bg-gold-300" />
           {body}
         </div>
