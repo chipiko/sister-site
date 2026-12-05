@@ -85,6 +85,13 @@ export const products: Product[] = [
     image: { src: '/images/king-tamar.png', alt: 'თამარ მეფის ჯვარი მარგალიტის ყელსაბამთან', placeholder: false },
   },
   {
+    id: 'mens-silver-bracelet',
+    category: 'mens-bracelets',
+    name: 'მამაკაცის ვერცხლის სამაჯური',
+    price: '', // TODO: ფასი და სინჯი
+    image: { src: '/images/mens-bracelets.png', alt: 'მამაკაცის ვერცხლის სამაჯური', placeholder: false },
+  },
+  {
     id: 'tennis-bracelet',
     name: 'ტენისის სამაჯური',
     price: '234 ₾',
