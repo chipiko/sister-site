@@ -1,7 +1,10 @@
 import { categories, categoryHref, products } from '@/data/content';
+import { ui } from '@/data/ui';
+import { useLang } from '@/lib/lang';
 import { ProductCard } from './Collection';
 
 export default function CategoryPage({ categoryId }: { categoryId: string }) {
+  const { t } = useLang();
   const category = categories.find((c) => c.id === categoryId);
   const items = products.filter((p) => p.category === categoryId);
 
@@ -10,13 +13,13 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
       <section className="py-10 lg:py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <a href="#hero" className="text-sm text-gold-500 hover:text-charcoal-900 transition-colors duration-300">
-            ← მთავარი
+            {t(ui.backHome)}
           </a>
 
           <div className="mt-6 flex flex-col gap-8 lg:mt-8 lg:flex-row lg:gap-12">
             {/* გვერდითა მენიუ (ტელეფონზე — ჰორიზონტალური ღილაკები) */}
             <aside className="lg:w-56 lg:shrink-0">
-              <h2 className="hidden text-xs tracking-[0.3em] uppercase text-gold-500 lg:block">კატეგორიები</h2>
+              <h2 className="hidden text-xs tracking-[0.3em] uppercase text-gold-500 lg:block">{t(ui.categories)}</h2>
               <nav className="flex flex-wrap gap-2 lg:mt-5 lg:flex-col lg:flex-nowrap lg:gap-1 lg:border-l lg:border-gold-200">
                 {categories.map((cat) => {
                   const active = cat.id === categoryId;
@@ -31,7 +34,7 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
                           : 'border-gold-200 text-charcoal-800/70 hover:text-gold-500 lg:border-transparent'
                       }`}
                     >
-                      {cat.name}
+                      {t(cat.name)}
                     </a>
                   );
                 })}
@@ -40,7 +43,7 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
 
             {/* პროდუქცია */}
             <div className="min-w-0 flex-1">
-              <h1 className="font-serif text-3xl lg:text-4xl text-charcoal-900">{category?.name ?? 'კატეგორია ვერ მოიძებნა'}</h1>
+              <h1 className="font-serif text-3xl lg:text-4xl text-charcoal-900">{category ? t(category.name) : t(ui.categoryNotFound)}</h1>
               <div className="mt-5 h-px w-16 bg-gold-300" />
 
               {items.length > 0 ? (
@@ -51,7 +54,7 @@ export default function CategoryPage({ categoryId }: { categoryId: string }) {
                 </div>
               ) : (
                 <p className="mt-10 rounded-[2rem] border border-gold-200/50 bg-cream-100 px-8 py-14 text-center text-charcoal-800/70">
-                  ამ კატეგორიის სამკაულები მალე დაემატება.
+                  {t(ui.categoryEmpty)}
                 </p>
               )}
             </div>

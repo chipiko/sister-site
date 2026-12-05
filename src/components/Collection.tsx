@@ -1,19 +1,22 @@
 import { Heart } from 'lucide-react';
 import { products, type Product } from '@/data/content';
 import { useAuth } from '@/lib/auth';
+import { useLang } from '@/lib/lang';
+import { ui } from '@/data/ui';
 import ImagePlaceholder from './ImagePlaceholder';
 import Reveal from './Reveal';
 
 function FavoriteButton({ productId }: { productId: string }) {
   const { favorites, toggleFavorite } = useAuth();
+  const { t } = useLang();
   const active = favorites.has(productId);
   return (
     <button
       type="button"
       onClick={() => toggleFavorite(productId)}
       aria-pressed={active}
-      aria-label={active ? 'რჩეულებიდან წაშლა' : 'რჩეულებში დამატება'}
-      title={active ? 'რჩეულებიდან წაშლა' : 'რჩეულებში დამატება'}
+      aria-label={t(active ? ui.removeFavorite : ui.addFavorite)}
+      title={t(active ? ui.removeFavorite : ui.addFavorite)}
       className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-cream-50/90 text-charcoal-800 shadow-sm hover:scale-110 hover:text-gold-500 transition-all duration-300"
     >
       <Heart size={18} className={active ? 'fill-gold-400 text-gold-400' : ''} />
@@ -22,6 +25,7 @@ function FavoriteButton({ productId }: { productId: string }) {
 }
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
+  const { t } = useLang();
   const discounted = Boolean(product.oldPrice);
 
   return (
@@ -34,7 +38,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           />
           {discounted && (
             <span className="absolute top-4 left-4 rounded-full bg-gold-400/90 px-3.5 py-1.5 text-[11px] tracking-[0.15em] text-cream-50">
-              ფასდაკლება
+              {t(ui.sale)}
             </span>
           )}
           <FavoriteButton productId={product.id} />
@@ -42,10 +46,10 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 
         <div className="flex flex-1 flex-col p-6">
           <h3 className="font-serif text-lg leading-snug text-charcoal-900">
-            {product.name}
+            {t(product.name)}
           </h3>
           <p className="mt-1 text-xs tracking-wide text-gold-500">
-            {product.purity}
+            {product.purity && t(product.purity)}
           </p>
 
           {/* ფასი ყოველთვის ბარათის ბოლოშია, ამიტომ ბარათები ერთ ხაზზე სწორდება */}
@@ -55,7 +59,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
               <span className="text-sm text-grey-400 line-through">{product.oldPrice}</span>
             )}
             {product.note && (
-              <span className="text-sm text-sage-500">{product.note}</span>
+              <span className="text-sm text-sage-500">{t(product.note)}</span>
             )}
           </div>
         </div>
@@ -65,11 +69,12 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 }
 
 export default function Collection() {
+  const { t } = useLang();
   return (
     <section id="collection" className="py-16 lg:py-28 bg-cream-100/60">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <h2 className="text-center font-serif text-3xl lg:text-4xl text-charcoal-900">რჩეული კოლექცია</h2>
+          <h2 className="text-center font-serif text-3xl lg:text-4xl text-charcoal-900">{t(ui.collectionTitle)}</h2>
           <div className="mx-auto mt-5 h-px w-16 bg-gold-300" />
         </Reveal>
 

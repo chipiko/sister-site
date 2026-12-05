@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Heart, LogOut, Menu, User, X } from 'lucide-react';
 import { navLinks, site } from '@/data/content';
+import { ui } from '@/data/ui';
 import { useAuth } from '@/lib/auth';
+import { LangSwitch, useLang } from '@/lib/lang';
 
 function AccountControls() {
   const { user, ready, openAuth, signOut, favorites } = useAuth();
+  const { t } = useLang();
   if (!ready) return <div className="w-6 lg:w-24" />;
 
   if (!user) {
@@ -12,11 +15,11 @@ function AccountControls() {
       <button
         type="button"
         onClick={openAuth}
-        aria-label="შესვლა"
+        aria-label={t(ui.login)}
         className="flex items-center gap-2 p-1 text-sm text-charcoal-800/80 hover:text-gold-500 transition-colors duration-300"
       >
         <User size={20} />
-        <span className="hidden sm:inline">შესვლა</span>
+        <span className="hidden sm:inline">{t(ui.login)}</span>
       </button>
     );
   }
@@ -25,12 +28,12 @@ function AccountControls() {
     <div className="flex items-center gap-4 lg:gap-5">
       <a
         href="#/favorites"
-        title="ჩემი რჩეულები"
-        aria-label="ჩემი რჩეულები"
+        title={t(ui.myFavorites)}
+        aria-label={t(ui.myFavorites)}
         className="relative flex items-center gap-2 p-1 text-sm text-charcoal-800/80 hover:text-gold-500 transition-colors duration-300"
       >
         <Heart size={20} />
-        <span className="hidden sm:inline">რჩეულები</span>
+        <span className="hidden sm:inline">{t(ui.favorites)}</span>
         {favorites.size > 0 && (
           <span className="absolute -right-2 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-400 px-1.5 text-[11px] text-cream-50 sm:static">
             {favorites.size}
@@ -40,8 +43,8 @@ function AccountControls() {
       <button
         type="button"
         onClick={signOut}
-        title={`გასვლა (${user.email})`}
-        aria-label="გასვლა"
+        title={`${t(ui.logout)} (${user.email})`}
+        aria-label={t(ui.logout)}
         className="p-1 text-charcoal-800/60 hover:text-gold-500 transition-colors duration-300"
       >
         <LogOut size={20} />
@@ -52,6 +55,7 @@ function AccountControls() {
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { t } = useLang();
 
   // გვერდის შეცვლისას მობილური მენიუ დაიხუროს
   useEffect(() => {
@@ -71,32 +75,34 @@ export default function Header() {
         </a>
 
         {/* კომპიუტერის მენიუ */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className="text-sm text-charcoal-800/80 hover:text-gold-500 transition-colors duration-300"
             >
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
           <a
             href={site.woltUrl}
             className="rounded-full border border-gold-400 px-6 py-2.5 text-sm text-charcoal-800 hover:bg-gold-400 hover:text-cream-50 transition-colors duration-300"
           >
-            {site.woltLabel}
+            {t(site.woltLabel)}
           </a>
+          <LangSwitch />
           <AccountControls />
         </nav>
 
         {/* ტელეფონის მენიუ */}
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-3 sm:gap-4 lg:hidden">
+          <LangSwitch />
           <AccountControls />
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'}
+            aria-label={t(menuOpen ? ui.closeMenu : ui.openMenu)}
             aria-expanded={menuOpen}
             className="p-1 text-charcoal-900"
           >
@@ -114,14 +120,14 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
               className="block border-b border-gold-200/40 py-4 text-base text-charcoal-800"
             >
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
           <a
             href={site.woltUrl}
             className="mt-5 block rounded-full border border-gold-400 py-3 text-center text-sm text-charcoal-800"
           >
-            {site.woltLabel}
+            {t(site.woltLabel)}
           </a>
         </nav>
       )}

@@ -1,8 +1,10 @@
 import { categories, categoryHref } from '@/data/content';
+import { useLang } from '@/lib/lang';
 import ImagePlaceholder from './ImagePlaceholder';
 import Reveal from './Reveal';
 
 export default function Categories() {
+  const { t } = useLang();
   return (
     <section className="pb-16 lg:pb-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -17,7 +19,7 @@ export default function Categories() {
                   />
                 </div>
                 <h3 className="mt-5 text-center font-serif text-xl text-charcoal-900 group-hover:text-gold-500 transition-colors duration-300">
-                  {cat.name}
+                  {t(cat.name)}
                 </h3>
                 <div className="mx-auto mt-3 h-px w-10 bg-gold-300 group-hover:w-20 transition-all duration-500" />
               </a>

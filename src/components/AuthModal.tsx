@@ -1,17 +1,20 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
+import { ui } from '@/data/ui';
 import { useAuth } from '@/lib/auth';
+import { useLang, type Localized } from '@/lib/lang';
 
 type Mode = 'signin' | 'signup';
 
 export default function AuthModal() {
   const { authOpen, closeAuth, signIn, signUp } = useAuth();
+  const { t } = useLang();
   const [mode, setMode] = useState<Mode>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<Localized | null>(null);
+  const [notice, setNotice] = useState<Localized | null>(null);
 
   // ფანჯრის გახსნისას ძველი შეტყობინებების გასუფთავება
   useEffect(() => {
@@ -51,7 +54,7 @@ export default function AuthModal() {
       const { error: err, needsConfirmation } = await signUp(email.trim(), password);
       if (err) setError(err);
       else if (needsConfirmation) {
-        setNotice('ანგარიში შეიქმნა! დასადასტურებლად შეამოწმეთ ელფოსტა და გადადით წერილში მითითებულ ბმულზე.');
+        setNotice(ui.accountCreated);
         setMode('signin');
       } else closeAuth();
     }
@@ -70,17 +73,17 @@ export default function AuthModal() {
         <button
           type="button"
           onClick={closeAuth}
-          aria-label="დახურვა"
+          aria-label={t(ui.close)}
           className="absolute right-6 top-6 rounded-full p-1.5 text-grey-400 hover:text-charcoal-900 transition-colors"
         >
           <X size={20} />
         </button>
 
         <h2 id="auth-title" className="text-center font-serif text-3xl text-charcoal-900">
-          {mode === 'signin' ? 'შესვლა' : 'რეგისტრაცია'}
+          {t(mode === 'signin' ? ui.login : ui.register)}
         </h2>
         <p className="mt-3 text-center text-sm text-charcoal-800/70">
-          შეინახეთ მოწონებული სამკაულები თქვენს ანგარიშში
+          {t(ui.authSubtitle)}
         </p>
 
         <div className="mt-8 grid grid-cols-2 rounded-full border border-gold-200 p-1 text-sm">
@@ -93,14 +96,14 @@ export default function AuthModal() {
                 mode === m ? 'bg-gold-400 text-cream-50' : 'text-charcoal-800/70 hover:text-charcoal-900'
               }`}
             >
-              {m === 'signin' ? 'შესვლა' : 'რეგისტრაცია'}
+              {t(m === 'signin' ? ui.login : ui.register)}
             </button>
           ))}
         </div>
 
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <label className="block text-sm text-charcoal-800">
-            ელფოსტა
+            {t(ui.email)}
             <input
               type="email"
               required
@@ -111,7 +114,7 @@ export default function AuthModal() {
             />
           </label>
           <label className="block text-sm text-charcoal-800">
-            პაროლი
+            {t(ui.password)}
             <input
               type="password"
               required
@@ -121,18 +124,18 @@ export default function AuthModal() {
               onChange={(e) => setPassword(e.target.value)}
               className={inputCls}
             />
-            {mode === 'signup' && <span className="mt-1.5 block text-xs text-grey-400">მინიმუმ 6 სიმბოლო</span>}
+            {mode === 'signup' && <span className="mt-1.5 block text-xs text-grey-400">{t(ui.passwordHint)}</span>}
           </label>
 
-          {error && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-          {notice && <p className="rounded-2xl bg-sage-100 px-4 py-3 text-sm text-charcoal-800">{notice}</p>}
+          {error && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">{t(error)}</p>}
+          {notice && <p className="rounded-2xl bg-sage-100 px-4 py-3 text-sm text-charcoal-800">{t(notice)}</p>}
 
           <button
             type="submit"
             disabled={busy}
             className="w-full rounded-full bg-charcoal-900 py-3.5 text-cream-50 hover:bg-gold-500 disabled:opacity-60 transition-colors duration-300"
           >
-            {busy ? 'გთხოვთ, მოიცადოთ…' : mode === 'signin' ? 'შესვლა' : 'ანგარიშის შექმნა'}
+            {t(busy ? ui.pleaseWait : mode === 'signin' ? ui.login : ui.createAccount)}
           </button>
         </form>
       </div>

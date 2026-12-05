@@ -1,12 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
+import { ui } from '@/data/ui';
+import type { Localized } from './lang';
 import { supabase } from './supabase';
 
 type AuthContextValue = {
   user: User | null;
   ready: boolean;
-  signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (email: string, password: string) => Promise<{ error: string | null; needsConfirmation: boolean }>;
+  signIn: (email: string, password: string) => Promise<Localized | null>;
+  signUp: (email: string, password: string) => Promise<{ error: Localized | null; needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
   favorites: Set<string>;
   toggleFavorite: (productId: string) => Promise<void>;
@@ -17,16 +19,16 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-/** Supabase-ის ინგლისური შეცდომები — ქართულად. */
-function translateError(message: string) {
+/** Supabase-ის შეცდომები — მომხმარებლისთვის გასაგებ ტექსტად (ორ ენაზე). */
+function translateError(message: string): Localized {
   const m = message.toLowerCase();
-  if (m.includes('invalid login credentials')) return 'ელფოსტა ან პაროლი არასწორია.';
-  if (m.includes('email not confirmed')) return 'ჯერ დაადასტურეთ ელფოსტა — ბმული გამოგიგზავნეთ წერილში.';
-  if (m.includes('already registered')) return 'ამ ელფოსტით ანგარიში უკვე არსებობს. სცადეთ შესვლა.';
-  if (m.includes('password should be at least')) return 'პაროლი მინიმუმ 6 სიმბოლო უნდა იყოს.';
-  if (m.includes('invalid') && m.includes('email')) return 'ელფოსტის მისამართი არასწორია.';
-  if (m.includes('rate limit') || m.includes('too many')) return 'ძალიან ბევრი მცდელობა. სცადეთ ცოტა ხანში.';
-  return 'რაღაც შეცდომა მოხდა. სცადეთ თავიდან.';
+  if (m.includes('invalid login credentials')) return ui.errInvalidLogin;
+  if (m.includes('email not confirmed')) return ui.errNotConfirmed;
+  if (m.includes('already registered')) return ui.errAlreadyRegistered;
+  if (m.includes('password should be at least')) return ui.errShortPassword;
+  if (m.includes('invalid') && m.includes('email')) return ui.errInvalidEmail;
+  if (m.includes('rate limit') || m.includes('too many')) return ui.errRateLimit;
+  return ui.errGeneric;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {

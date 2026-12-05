@@ -10,6 +10,7 @@ import CategoryPage from '@/components/CategoryPage';
 import FavoritesPage from '@/components/FavoritesPage';
 import AuthModal from '@/components/AuthModal';
 import { AuthProvider } from '@/lib/auth';
+import { LangProvider } from '@/lib/lang';
 
 const FAVORITES_HASH = '#/favorites';
 
@@ -43,6 +44,7 @@ export default function App() {
   }, [hash, categoryId, isFavorites]);
 
   return (
+    <LangProvider>
     <AuthProvider>
     <div className="min-h-screen">
       <Header />
@@ -63,5 +65,6 @@ export default function App() {
       <AuthModal />
     </div>
     </AuthProvider>
+    </LangProvider>
   );
 }
